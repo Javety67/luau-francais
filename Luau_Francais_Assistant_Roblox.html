@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luau Français — Assistant Roblox</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0d16;--panel:#151a2a;--panel2:#0e1321;--line:#303951;--purple:#8b5cf6;--cyan:#5bd5ff;--text:#f4f6ff;--muted:#a8b2ca;--green:#4adea5;--orange:#ffc46b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#2a2050 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif}
+header{padding:16px max(16px,calc((100vw - 1380px)/2));border-bottom:1px solid #252c40;display:flex;align-items:center;gap:12px;background:#0b0d16d9;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#15b9ff,#7551ff);display:grid;place-items:center;font-size:23px;font-weight:900}.brand{font-size:20px;font-weight:850}.brand span{color:#b18aff}.topnote{margin-left:auto;color:var(--muted);font-size:12px}
+main{max-width:1380px;margin:26px auto;padding:0 18px}.hero{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:20px}.hero h1{font-size:clamp(27px,4vw,39px);line-height:1.12;margin:0 0 7px}.hero h1 span{color:#b18aff}.hero p{margin:0;color:var(--muted)}.tag{border:1px solid #514079;background:#241a3e;color:#dfd3ff;padding:9px 13px;border-radius:99px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab,.btn{border:1px solid #46506a;background:#20263a;color:white;padding:9px 13px;border-radius:10px;font-weight:700;cursor:pointer}.tab.active,.btn.primary{background:linear-gradient(100deg,#7441ed,#9b42ee);border:0}.tab:hover,.btn:hover{filter:brightness(1.15)}
+.panel{background:linear-gradient(145deg,#191f32,#111624);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0;box-shadow:0 12px 35px #0002}.panel h2{font-size:17px;margin:0 0 8px}.hint,.muted{color:var(--muted);font-size:13px;margin:0 0 12px}.workspace{display:grid;grid-template-columns:1fr 1fr;gap:15px}.editor-wrap{position:relative}textarea,pre,.editor{width:100%;height:330px;resize:vertical;border:1px solid #46516d;border-radius:12px;background:#090d18;color:#f5f4ff;padding:14px;font:13px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre;overflow:auto;tab-size:4}textarea:focus{outline:2px solid #8658ff;border-color:transparent}pre{margin:0;color:#dff4ff;white-space:pre-wrap;overflow-wrap:anywhere}.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.btn.small{font-size:12px;padding:7px 10px}.btn.copy{background:#12392f;border-color:#276452}.status{min-height:22px;color:var(--green);font-size:13px;margin-top:7px}
+.suggest{display:none;position:absolute;z-index:4;left:15px;top:42px;width:min(360px,90%);max-height:230px;overflow:auto;background:#202943;border:1px solid #66739a;border-radius:10px;box-shadow:0 12px 28px #0009}.suggest.show{display:block}.suggest button{display:flex;width:100%;justify-content:space-between;gap:10px;text-align:left;background:transparent;color:#fff;border:0;border-bottom:1px solid #35415c;padding:9px 11px;cursor:pointer}.suggest button:hover,.suggest button.selected{background:#3a3260}.suggest small{color:#aab8d5}
+.lower{display:grid;grid-template-columns:1.1fr .9fr;gap:15px;margin-top:15px}.searchrow{display:flex;gap:8px;margin:10px 0}.searchrow input,.field{width:100%;background:#0b1020;color:white;border:1px solid #46516d;border-radius:9px;padding:10px}.dictionary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-height:450px;overflow:auto}.dict{background:#101728;border:1px solid #303b55;border-radius:9px;padding:9px;text-align:left;color:#e9edff;cursor:pointer}.dict b{color:#7edcff;display:block}.dict span{color:#bbc4d8;font-size:12px}.dict:hover{border-color:#a17bff;background:#1a2035}
+.detail{background:#0e1424;border:1px solid #35405c;border-radius:12px;padding:13px;min-height:180px}.detail h3{margin:0 0 6px;color:#8ee0ff}.detail p{margin:6px 0;color:#c6cee0;font-size:13px}.detail code{color:#d8c6ff}.pill{display:inline-block;background:#282346;color:#d7c6ff;border:1px solid #50417a;border-radius:20px;padding:3px 8px;font-size:11px;margin:0 5px 5px 0}
+.hidden{display:none!important}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.formgrid .wide{grid-column:1/-1}.note{font-size:12px;color:var(--muted)}.footer{text-align:center;color:#7f89a3;padding:25px;font-size:12px}
+@media(max-width:850px){.workspace,.lower{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}.topnote{display:none}textarea,pre{height:260px}}
+@media(max-width:520px){main{padding:0 11px}.dictionary{grid-template-columns:1fr}.panel{padding:12px}.tag{white-space:normal}}
+</style>
+</head>
+<body>
+<header><div class="logo">L</div><div class="brand">Luau <span>Français</span></div><div class="topnote">Assistant d’apprentissage Roblox · hors ligne</div></header>
+<main>
+<section class="hero"><div><h1>Comprends Roblox.<br><span>Écris du vrai Luau.</span></h1><p>Dictionnaire Roblox + Luau, explications interactives et suggestions de code.</p></div><div class="tag">⚡ Apprendre · Explorer · Coder</div></section>
+<nav class="tabs">
+<button class="tab active" data-tab="assistant">⌨️ Assistant de code</button><button class="tab" data-tab="dictionaryTab">📚 Dictionnaire complet</button><button class="tab" data-tab="addTab">＋ Ajouter un mot</button>
+</nav>
+<section id="assistant">
+<div class="workspace">
+<div class="panel">
+<div class="row"><h2>✍️ Éditeur Luau</h2><span class="muted" id="count">0 caractère</span></div>
+<p class="hint">Écris du Luau. Clique sur un mot pour l’expliquer. Tape quelques lettres après <code>game.</code>, <code>Instance.</code> ou <code>task.</code> pour voir les suggestions.</p>
+<div class="editor-wrap"><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder='local part = Instance.new("Part")
+part.Parent = workspace
+part.Position = Vector3.new(0, 5, 0)'>local part = Instance.new("Part")
+part.Parent = workspace
+part.Position = Vector3.new(0, 5, 0)</textarea><div class="suggest" id="suggest"></div></div>
+<div class="actions"><button class="btn primary" id="explain">Expliquer le code</button><button class="btn" id="sample">Charger un exemple</button><button class="btn" id="clear">Effacer</button></div><div class="status" id="status"></div>
+</div>
+<div class="panel">
+<div class="row"><h2>🧠 Explications en français</h2><button class="btn small copy" id="copy">Copier le code</button></div>
+<div id="explanation" class="detail"><h3>Bienvenue dans l’assistant</h3><p>Appuie sur « Expliquer le code » pour obtenir une explication ligne par ligne. Tu peux aussi cliquer sur un terme dans l’éditeur pour ouvrir sa fiche.</p><p><span class="pill">Noms officiels conservés</span><span class="pill">Traductions pédagogiques</span></p></div>
+<div class="actions"><button class="btn small" id="comment">Générer des commentaires français</button></div>
+<p class="note">Les traductions servent à apprendre : Roblox Studio exige les noms officiels en anglais dans le code.</p>
+</div>
+</div>
+<div class="lower">
+<div class="panel"><div class="row"><h2>📖 Explorer le dictionnaire</h2><span class="muted" id="wordCount"></span></div><div class="searchrow"><input id="search" placeholder="Rechercher : Part, Touched, WalkSpeed…"><select class="field" id="category" style="max-width:165px"><option value="">Toutes catégories</option><option>Objets</option><option>Fonctions</option><option>Propriétés</option><option>Événements</option><option>Classes</option><option>Luau</option></select></div><div class="dictionary" id="dictionary"></div></div>
+<div class="panel"><h2>🔎 Fiche du terme sélectionné</h2><p class="hint">Clique sur un mot dans le dictionnaire ou dans ton code.</p><div id="detail" class="detail"><h3>Part</h3><p><b>Traduction :</b> Pièce</p><p><b>Définition :</b> objet physique de base dans un monde Roblox.</p><p><b>Utilité :</b> créer des plateformes, murs, boutons et éléments de décor.</p><p><b>Exemple :</b> <code>local part = Instance.new("Part")</code></p><p><b>Où l’utiliser :</b> dans un Script ou LocalScript, selon le comportement voulu.</p></div></div>
+</div>
+</section>
+<section id="dictionaryTab" class="hidden">
+<div class="panel"><h2>📚 Dictionnaire Roblox et Luau</h2><p class="hint">Le dictionnaire contient les termes de base et peut être enrichi avec tes propres entrées.</p><div class="searchrow"><input id="search2" placeholder="Rechercher un terme…"></div><div class="dictionary" id="dictionary2"></div></div>
+</section>
+<section id="addTab" class="hidden">
+<div class="panel"><h2>＋ Ajouter un terme au dictionnaire</h2><p class="hint">Ajoute un terme personnalisé sans modifier le programme. Il sera enregistré dans ce navigateur.</p>
+<div class="formgrid"><input class="field" id="newName" placeholder="Nom officiel (ex. ProximityPrompt)"><input class="field" id="newFrench" placeholder="Traduction française"><select class="field" id="newCat"><option>Objets</option><option>Fonctions</option><option>Propriétés</option><option>Événements</option><option>Classes</option><option>Luau</option></select><input class="field" id="newWhere" placeholder="Où l’utiliser ?"><input class="field wide" id="newDef" placeholder="Définition et utilité"><input class="field wide" id="newExample" placeholder="Exemple de code (facultatif)"></div><div class="actions"><button class="btn primary" id="addWord">Ajouter au dictionnaire</button><button class="btn" id="export">Exporter le dictionnaire (JSON)</button><label class="btn" for="importFile">Importer JSON</label><input id="importFile" type="file" accept=".json,application/json" hidden></div><div class="status" id="addStatus"></div><p class="note">Les termes ajoutés sont stockés localement dans le navigateur de cet appareil. L’export JSON permet de les transférer.</p>
+</div></section>
+<div class="footer">Luau Français · Assistant pédagogique non officiel · Le code généré doit être vérifié et testé dans Roblox Studio.</div>
+</main>
+<script>
+const base = [
+['Part','Pièce','Objets','Objet physique de base dans le monde 3D Roblox.','Créer des plateformes, murs, boutons ou éléments de décor.','local part = Instance.new("Part")','Script ou LocalScript'],
+['MeshPart','Pièce avec maillage','Objets','Pièce dont la forme vient d’un maillage 3D.','Importer ou utiliser une forme 3D personnalisée.','local mesh = Instance.new("MeshPart")','Workspace'],
+['Model','Modèle','Objets','Conteneur regroupant plusieurs objets.','Déplacer ou organiser plusieurs pièces ensemble.','local model = Instance.new("Model")','Workspace'],
+['Folder','Dossier','Objets','Conteneur servant à organiser des objets.','Ranger les objets dans l’Explorateur.','local folder = Instance.new("Folder")','Workspace, ReplicatedStorage'],
+['Workspace','Espace de jeu','Objets','Service qui contient le monde 3D visible.','Accéder aux pièces et modèles présents dans la scène.','part.Parent = workspace','Scripts serveur et locaux'],
+['Camera','Caméra','Objets','Définit le point de vue du joueur.','Contrôler la vue du joueur.','local camera = workspace.CurrentCamera','LocalScript'],
+['Terrain','Terrain','Objets','Système de terrain voxel de Roblox.','Créer des paysages et des environnements naturels.','workspace.Terrain','Workspace'],
+['SpawnLocation','Emplacement d’apparition','Objets','Emplacement où un personnage peut apparaître.','Définir un point d’apparition.','local spawn = Instance.new("SpawnLocation")','Workspace'],
+['Humanoid','Personnage humanoïde','Objets','Composant qui gère notamment la vie et le déplacement d’un personnage.','Lire ou modifier la santé et les mouvements.','local humanoid = character:WaitForChild("Humanoid")','Modèle du personnage'],
+['Tool','Outil','Objets','Objet utilisable par un joueur depuis son sac à dos.','Créer un outil ou un équipement.','local tool = Instance.new("Tool")','Backpack ou StarterPack'],
+['Accessory','Accessoire','Objets','Élément attaché au personnage.','Ajouter un chapeau ou un accessoire.','accessory.Parent = character','Modèle du personnage'],
+['Attachment','Point d’attache','Objets','Point de référence utilisé pour attacher ou positionner des éléments.','Relier des effets, contraintes ou accessoires.','local a = Instance.new("Attachment")','Dans une BasePart'],
+['WeldConstraint','Contrainte de soudure','Objets','Maintient deux pièces attachées ensemble.','Faire suivre une pièce par une autre.','local weld = Instance.new("WeldConstraint")','Entre deux BaseParts'],
+['Motor6D','Liaison moteur','Objets','Joint utilisé notamment dans les articulations des personnages.','Animer les articulations d’un rig.','local motor = character:FindFirstChild("Motor6D", true)','Modèles articulés'],
+['ScreenGui','Interface écran','Objets','Conteneur d’interface affiché à l’écran.','Créer une interface utilisateur.','local gui = Instance.new("ScreenGui")','StarterGui'],
+['Frame','Cadre','Objets','Conteneur visuel d’interface.','Organiser les éléments d’une interface.','local frame = Instance.new("Frame")','Dans un ScreenGui'],
+['TextLabel','Étiquette de texte','Objets','Affiche du texte sans être un bouton.','Afficher un titre ou un compteur.','local label = Instance.new("TextLabel")','Dans une interface'],
+['TextButton','Bouton de texte','Objets','Bouton d’interface contenant du texte.','Déclencher une action quand on clique dessus.','local button = Instance.new("TextButton")','Dans un ScreenGui'],
+['ImageLabel','Étiquette d’image','Objets','Affiche une image dans une interface.','Afficher une icône ou illustration.','local img = Instance.new("ImageLabel")','Dans une interface'],
+['ImageButton','Bouton image','Objets','Bouton d’interface affichant une image.','Créer un bouton illustré.','local btn = Instance.new("ImageButton")','Dans un ScreenGui'],
+['ScrollingFrame','Cadre défilant','Objets','Zone d’interface dont le contenu peut défiler.','Créer une liste longue ou un inventaire.','local list = Instance.new("ScrollingFrame")','Dans une interface'],
+['Script','Script serveur','Objets','Script exécuté côté serveur.','Gérer les règles du jeu et les données partagées.','-- Script placé dans ServerScriptService','ServerScriptService ou objet compatible'],
+['LocalScript','Script local','Objets','Script exécuté côté client dans des emplacements autorisés.','Gérer l’interface et les entrées du joueur.','local player = game.Players.LocalPlayer','StarterPlayerScripts, StarterGui, Tool'],
+['ModuleScript','Module de script','Objets','Fichier de code réutilisable avec require().','Partager des fonctions entre plusieurs scripts.','local module = require(path.To.Module)','Emplacement accessible au script'],
+['RemoteEvent','Événement distant','Objets','Communication asynchrone entre client et serveur.','Envoyer une demande ou une information entre client et serveur.','remote:FireServer("Bonjour")','ReplicatedStorage, client et serveur'],
+['RemoteFunction','Fonction distante','Objets','Communication qui attend une réponse entre client et serveur.','Demander une information au serveur ou au client.','local result = remote:InvokeServer()','ReplicatedStorage, client et serveur'],
+['print()','Afficher un message','Fonctions','Écrit une information dans la fenêtre Output.','Déboguer et vérifier ce que fait le script.','print("Bonjour")','Tout script'],
+['warn()','Afficher un avertissement','Fonctions','Affiche un message d’avertissement dans Output.','Signaler un problème non bloquant.','warn("Attention")','Tout script'],
+['error()','Déclencher une erreur','Fonctions','Arrête l’exécution courante en signalant une erreur.','Signaler une situation qui empêche de continuer.','error("Valeur invalide")','Tout script'],
+['assert()','Vérifier une condition','Fonctions','Déclenche une erreur si la condition est fausse.','Vérifier une hypothèse pendant l’exécution.','assert(coins >= 0, "Coins invalides")','Tout script'],
+['typeof()','Connaître le type d’une valeur','Fonctions','Renvoie le type Luau d’une valeur.','Vérifier la nature d’une donnée.','print(typeof(123))','Tout script'],
+['tostring()','Transformer en texte','Fonctions','Convertit une valeur en chaîne de caractères.','Afficher un nombre dans un texte.','print(tostring(coins))','Tout script'],
+['tonumber()','Transformer en nombre','Fonctions','Essaie de convertir une valeur en nombre.','Lire un nombre saisi sous forme de texte.','local n = tonumber("42")','Tout script'],
+['pairs()','Parcourir une table','Fonctions','Parcourt les paires clé-valeur d’une table.','Lire les éléments d’une table.','for key, value in pairs(data) do print(key, value) end','Boucle'],
+['ipairs()','Parcourir une table dans l’ordre','Fonctions','Parcourt les indices séquentiels d’une table.','Lire une liste dans l’ordre.','for i, value in ipairs(items) do print(value) end','Boucle'],
+['task.wait()','Attendre','Fonctions','Suspend la tâche pendant une durée approximative.','Faire une pause sans bloquer tout le jeu.','task.wait(2)','Tout script'],
+['task.spawn()','Lancer une tâche','Fonctions','Démarre une fonction dans une tâche séparée.','Lancer un travail sans attendre sa fin.','task.spawn(function() print("Go") end)','Tout script'],
+['task.delay()','Exécuter après un délai','Fonctions','Planifie une fonction après un délai.','Déclencher une action plus tard.','task.delay(3, function() print("Fini") end)','Tout script'],
+['Instance.new()','Créer un nouvel objet','Fonctions','Crée une instance d’une classe Roblox.','Créer une pièce, un dossier ou un objet d’interface.','local p = Instance.new("Part")','Tout script'],
+['GetService()','Récupérer un service','Fonctions','Récupère un service Roblox par son nom.','Accéder à Players, TweenService, ReplicatedStorage, etc.','local Players = game:GetService("Players")','Tout script'],
+['WaitForChild()','Attendre un enfant','Fonctions','Attend qu’un enfant portant ce nom soit présent.','Éviter d’utiliser un objet avant son arrivée.','local hum = char:WaitForChild("Humanoid")','Tout script'],
+['FindFirstChild()','Rechercher un enfant','Fonctions','Recherche un enfant direct portant ce nom.','Vérifier si un objet existe sans attendre.','local item = folder:FindFirstChild("Key")','Tout script'],
+['Clone()','Cloner un objet','Fonctions','Crée une copie d’une instance.','Dupliquer un modèle ou une pièce.','local copy = part:Clone()','Tout script'],
+['Destroy()','Détruire un objet','Fonctions','Retire définitivement une instance du jeu.','Supprimer un objet.','part:Destroy()','Tout script'],
+['IsA()','Vérifier la classe d’un objet','Fonctions','Vérifie si une instance appartient à une classe.','S’assurer qu’un objet est bien un Part, Model, etc.','if obj:IsA("BasePart") then end','Tout script'],
+['GetAttribute()','Récupérer un attribut','Fonctions','Lit la valeur d’un attribut personnalisé.','Lire une donnée attachée à un objet.','local level = player:GetAttribute("Level")','Tout script'],
+['SetAttribute()','Définir un attribut','Fonctions','Crée ou modifie un attribut personnalisé.','Enregistrer une petite donnée sur un objet.','player:SetAttribute("Level", 2)','Tout script'],
+['Name','Nom','Propriétés','Nom de l’instance dans l’Explorateur.','Identifier un objet par son nom.','part.Name = "Mur"','Toute Instance'],
+['Parent','Parent','Propriétés','Conteneur auquel appartient l’instance.','Placer l’objet dans Workspace ou un autre conteneur.','part.Parent = workspace','Toute Instance'],
+['Position','Position','Propriétés','Position d’une BasePart dans le monde.','Déplacer une pièce.','part.Position = Vector3.new(0, 5, 0)','BasePart'],
+['CFrame','Position et orientation','Propriétés','Transformée 3D qui décrit position et rotation.','Placer et orienter précisément une pièce.','part.CFrame = CFrame.new(0, 5, 0)','BasePart'],
+['Size','Taille','Propriétés','Dimensions d’une pièce.','Modifier largeur, hauteur et profondeur.','part.Size = Vector3.new(4, 1, 4)','BasePart'],
+['Color','Couleur','Propriétés','Couleur d’une pièce.','Changer sa couleur.','part.Color = Color3.fromRGB(255, 0, 0)','BasePart'],
+['Material','Matériau','Propriétés','Apparence matérielle de la surface.','Choisir plastique, métal, bois, etc.','part.Material = Enum.Material.Wood','BasePart'],
+['Transparency','Transparence','Propriétés','Valeur de transparence entre 0 et 1.','Rendre une pièce plus ou moins transparente.','part.Transparency = 0.5','BasePart'],
+['Anchored','Ancré','Propriétés','Indique si la pièce est immobilisée par la physique.','Empêcher une pièce de tomber ou bouger avec la physique.','part.Anchored = true','BasePart'],
+['CanCollide','Peut entrer en collision','Propriétés','Indique si les autres objets physiques peuvent la heurter.','Créer une pièce traversable ou solide.','part.CanCollide = false','BasePart'],
+['CanTouch','Peut être touché','Propriétés','Active ou désactive la détection des contacts Touched.','Autoriser la détection de contact.','part.CanTouch = true','BasePart'],
+['CanQuery','Peut être détecté','Propriétés','Indique si la pièce est prise en compte par certaines requêtes spatiales.','Contrôler les détections par raycast et requêtes spatiales.','part.CanQuery = true','BasePart'],
+['Health','Santé','Propriétés','Santé actuelle d’un Humanoid.','Lire ou modifier la santé.','humanoid.Health = 100','Humanoid'],
+['WalkSpeed','Vitesse de marche','Propriétés','Vitesse de déplacement d’un Humanoid.','Modifier la vitesse de marche.','humanoid.WalkSpeed = 16','Humanoid'],
+['JumpPower','Puissance du saut','Propriétés','Puissance utilisée pour le saut lorsque UseJumpPower est activé.','Modifier la force du saut.','humanoid.JumpPower = 50','Humanoid'],
+['MaxHealth','Santé maximale','Propriétés','Valeur maximale de santé d’un Humanoid.','Définir la limite de santé.','humanoid.MaxHealth = 100','Humanoid'],
+['DisplayName','Nom affiché','Propriétés','Nom affiché du joueur ou de l’humanoïde selon le contexte.','Personnaliser le nom visible.','humanoid.DisplayName = "Explorateur"','Humanoid'],
+['UserId','Identifiant du joueur','Propriétés','Identifiant numérique unique du compte Roblox.','Identifier un joueur de façon stable.','print(player.UserId)','Player'],
+['Character','Personnage','Propriétés','Modèle représentant le personnage du joueur.','Accéder au personnage actuellement chargé.','local character = player.Character','Player'],
+['Backpack','Sac à dos','Propriétés','Conteneur des outils possédés par le joueur.','Ajouter ou rechercher des outils.','local backpack = player:WaitForChild("Backpack")','Player'],
+['Touched','Touché','Événements','Événement déclenché quand une pièce entre en contact avec une autre pièce.','Détecter qu’un joueur ou objet touche une pièce.','part.Touched:Connect(function(hit) end)','BasePart'],
+['TouchEnded','Contact terminé','Événements','Événement déclenché quand le contact avec une pièce se termine.','Détecter la fin d’un contact.','part.TouchEnded:Connect(function(hit) end)','BasePart'],
+['PlayerAdded','Joueur arrivé','Événements','Déclenché lorsqu’un joueur rejoint le serveur.','Créer ses données ou ses leaderstats.','Players.PlayerAdded:Connect(function(player) end)','Players'],
+['PlayerRemoving','Joueur parti','Événements','Déclenché lorsqu’un joueur quitte le serveur.','Nettoyer ou sauvegarder ses données.','Players.PlayerRemoving:Connect(function(player) end)','Players'],
+['CharacterAdded','Personnage apparu','Événements','Déclenché lorsque le personnage du joueur est créé.','Attendre le personnage après une apparition.','player.CharacterAdded:Connect(function(character) end)','Player'],
+['CharacterRemoving','Personnage retiré','Événements','Déclenché lorsque le personnage va être retiré.','Réagir à la disparition du personnage.','player.CharacterRemoving:Connect(function(character) end)','Player'],
+['Changed','Modifié','Événements','Événement de changement de propriété, selon la classe.','Réagir à un changement de valeur.','value.Changed:Connect(function() end)','Instance / ValueBase'],
+['AncestryChanged','Parenté modifiée','Événements','Déclenché lorsque le parent ou l’ascendance change.','Détecter un déplacement dans l’arborescence.','obj.AncestryChanged:Connect(function() end)','Instance'],
+['InputBegan','Début d’une entrée utilisateur','Événements','Déclenché quand une entrée clavier, souris ou tactile commence.','Détecter une touche ou un clic.','UIS.InputBegan:Connect(function(input, processed) end)','UserInputService, LocalScript'],
+['InputEnded','Fin d’une entrée utilisateur','Événements','Déclenché quand une entrée utilisateur se termine.','Détecter le relâchement d’une touche.','UIS.InputEnded:Connect(function(input) end)','UserInputService, LocalScript'],
+['local','Variable locale','Luau','Déclare une variable locale au bloc courant.','Stocker une valeur utilisée dans une partie du script.','local coins = 0','Tout script'],
+['if','Si','Luau','Exécute un bloc si une condition est vraie.','Créer une condition.','if coins >= 10 then print("OK") end','Tout script'],
+['then','Alors','Luau','Introduit le bloc exécuté après if ou elseif.','Marquer le début du bloc conditionnel.','if ready then','Tout script'],
+['else','Sinon','Luau','Définit le bloc alternatif d’une condition.','Faire autre chose si la condition est fausse.','if ready then a() else b() end','Tout script'],
+['elseif','Sinon si','Luau','Teste une autre condition si les précédentes sont fausses.','Enchaîner plusieurs conditions.','if x == 1 then a() elseif x == 2 then b() end','Tout script'],
+['end','Fin de bloc','Luau','Termine un bloc if, function, loop ou autre.','Fermer une structure de code.','if true then print("Oui") end','Tout script'],
+['function','Fonction','Luau','Déclare un bloc de code réutilisable.','Créer une action réutilisable.','local function greet() print("Salut") end','Tout script'],
+['return','Renvoyer','Luau','Renvoie une valeur ou termine une fonction.','Donner un résultat à l’appelant.','return coins','Fonction'],
+['true','Vrai','Luau','Valeur booléenne vraie.','Représenter une condition vraie.','local active = true','Tout script'],
+['false','Faux','Luau','Valeur booléenne fausse.','Représenter une condition fausse.','local active = false','Tout script'],
+['nil','Aucune valeur','Luau','Valeur qui représente l’absence de valeur.','Indiquer qu’une variable ne contient rien.','local target = nil','Tout script'],
+['and','Et','Luau','Opérateur logique ET.','Vérifier que deux conditions sont vraies.','if alive and ready then end','Conditions'],
+['or','Ou','Luau','Opérateur logique OU.','Vérifier qu’au moins une condition est vraie.','if key == "E" or key == "F" then end','Conditions'],
+['not','Non','Luau','Inverse une valeur logique.','Tester le contraire d’une condition.','if not cooldown then end','Conditions'],
+['for','Boucle pour','Luau','Répète un bloc pour une série de valeurs.','Répéter un nombre connu de fois ou parcourir une liste.','for i = 1, 5 do print(i) end','Tout script'],
+['while','Boucle tant que','Luau','Répète tant que la condition reste vraie.','Répéter une action selon une condition.','while active do task.wait(1) end','Tout script'],
+['repeat','Répéter','Luau','Répète un bloc jusqu’à ce que la condition soit vraie.','Boucle qui s’exécute au moins une fois.','repeat task.wait() until ready','Tout script'],
+['break','Interrompre la boucle','Luau','Quitte immédiatement une boucle.','Arrêter une boucle avant sa fin normale.','if found then break end','Dans une boucle'],
+['Vector3.new()','Créer un vecteur 3D','Fonctions','Crée un vecteur avec trois composantes X, Y et Z.','Définir position, taille ou direction.','Vector3.new(0, 5, 0)','Tout script'],
+['CFrame.new()','Créer une transformation','Fonctions','Crée une transformation de position et orientation.','Positionner ou orienter une pièce.','CFrame.new(0, 5, 0)','Tout script'],
+['Color3.fromRGB()','Créer une couleur RGB','Fonctions','Crée une couleur à partir de valeurs rouge, vert et bleu.','Définir précisément une couleur.','Color3.fromRGB(255, 0, 0)','Tout script'],
+['Connect()','Connecter un événement','Fonctions','Relie une fonction à un événement.','Faire exécuter du code lors d’un événement.','part.Touched:Connect(function(hit) end)','Événements']
+].map(x=>({name:x[0],fr:x[1],cat:x[2],def:x[3],use:x[4],example:x[5],where:x[6]}));
+let custom=[]; try{custom=JSON.parse(localStorage.getItem('luauFrCustom')||'[]')}catch(e){}
+let words=[...base,...custom]; const $=id=>document.getElementById(id);
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showDetail(w){if(!w)return;$('detail').innerHTML=`<h3>${escapeHTML(w.name)} — ${escapeHTML(w.fr)}</h3><span class="pill">${escapeHTML(w.cat)}</span><p><b>Nom officiel :</b> <code>${escapeHTML(w.name)}</code></p><p><b>Traduction :</b> ${escapeHTML(w.fr)}</p><p><b>Définition :</b> ${escapeHTML(w.def)}</p><p><b>Utilité :</b> ${escapeHTML(w.use)}</p><p><b>Exemple :</b> <code>${escapeHTML(w.example||'Aucun exemple ajouté.')}</code></p><p><b>Où l’utiliser :</b> ${escapeHTML(w.where||'Selon le contexte du jeu.')}</p>`}
+function renderDictionary(target,query='',cat=''){let list=words.filter(w=>(!cat||w.cat===cat)&&[w.name,w.fr,w.def,w.use].join(' ').toLowerCase().includes(query.toLowerCase()));$(target).innerHTML=list.map(w=>`<button class="dict" data-word="${escapeHTML(w.name)}"><b>${escapeHTML(w.name)}</b><span>${escapeHTML(w.fr)} · ${escapeHTML(w.cat)}</span></button>`).join('')||'<p class="muted">Aucun terme trouvé.</p>';$(target).querySelectorAll('[data-word]').forEach(b=>b.onclick=()=>showDetail(words.find(w=>w.name===b.dataset.word)));if(target==='dictionary')$('wordCount').textContent=list.length+' termes'}
+function explainCode(){let code=$('code').value,lines=code.split('\n'),out=[];for(let i=0;i<lines.length;i++){let line=lines[i],found=[];words.forEach(w=>{let escaped=w.name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');if(new RegExp('(^|[^\\w])'+escaped+'(?=$|[^\\w])').test(line))found.push(w)});let unique=[...new Map(found.map(w=>[w.name,w])).values()];out.push(`<p><b>Ligne ${i+1} :</b> <code>${escapeHTML(line||'(ligne vide)')}</code></p>`);if(unique.length)unique.forEach(w=>out.push(`<p>• <b>${escapeHTML(w.name)}</b> = ${escapeHTML(w.fr)}. ${escapeHTML(w.use)}</p>`));else if(line.trim())out.push('<p class="muted">Aucun terme du dictionnaire reconnu sur cette ligne. Les noms de variables sont propres à ton script.</p>')};$('explanation').innerHTML=out.join('')||'<p>Écris du code pour obtenir une explication.</p>'}
+function activeTab(id){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));['assistant','dictionaryTab','addTab'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>activeTab(b.dataset.tab));
+$('search').oninput=()=>renderDictionary('dictionary',$('search').value,$('category').value);$('category').onchange=()=>renderDictionary('dictionary',$('search').value,$('category').value);$('search2').oninput=()=>renderDictionary('dictionary2',$('search2').value);
+$('code').addEventListener('input',()=>{$('count').textContent=$('code').value.length+' caractères';suggestions()});
+$('explain').onclick=explainCode;
+$('sample').onclick=()=>{$('code').value=`local Players = game:GetService("Players")\n\nPlayers.PlayerAdded:Connect(function(player)\n    print(player.Name .. " est arrivé !")\nend)`;$('code').dispatchEvent(new Event('input'));explainCode()};
+$('clear').onclick=()=>{$('code').value='';$('code').dispatchEvent(new Event('input'));$('explanation').innerHTML='<p>Éditeur vidé.</p>'};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').value);$('status').textContent='Code copié !'}catch(e){$('status').textContent='Copie indisponible : sélectionne le code et copie-le.'}};
+$('comment').onclick=()=>{let lines=$('code').value.split('\n');let output=lines.map(line=>{let terms=words.filter(w=>new RegExp('(^|[^\\w])'+w.name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?=$|[^\\w])').test(line));return line+(terms.length?' -- '+[...new Set(terms.map(w=>w.fr))].join(', '):'')}).join('\n');$('explanation').innerHTML='<h3>Commentaires pédagogiques proposés</h3><pre style="height:auto;max-height:300px">'+escapeHTML(output)+'</pre><p class="muted">Les commentaires sont ajoutés après -- et ne changent pas le fonctionnement du code.</p>'};
+function suggestions(){let el=$('code'),pos=el.selectionStart,left=el.value.slice(0,pos),m=left.match(/([A-Za-z_][\w]*)$/),box=$('suggest');if(!m){box.classList.remove('show');return}let token=m[1],ctx=left.slice(0,-token.length),options=[];if(/game\.$/.test(ctx))options=['GetService','Workspace','Players','ReplicatedStorage','ServerStorage','StarterGui'];else if(/task\.$/.test(ctx))options=['wait','spawn','delay','defer'];else if(/Instance\.$/.test(ctx))options=['new'];else options=words.map(w=>w.name);let matches=options.filter(x=>x.toLowerCase().startsWith(token.toLowerCase())).slice(0,9);if(!matches.length){box.classList.remove('show');return}box.innerHTML=matches.map(x=>{let w=words.find(w=>w.name===x);return `<button data-suggest="${escapeHTML(x)}"><b>${escapeHTML(x)}</b><small>${escapeHTML(w?w.fr:'API Roblox')}</small></button>`}).join('');box.classList.add('show');box.querySelectorAll('[data-suggest]').forEach(b=>b.onclick=()=>{let start=pos-token.length;el.value=el.value.slice(0,start)+b.dataset.suggest+el.value.slice(pos);el.focus();el.setSelectionRange(start+b.dataset.suggest.length,start+b.dataset.suggest.length);box.classList.remove('show');el.dispatchEvent(new Event('input'))})}
+$('code').addEventListener('click',()=>{let el=$('code'),p=el.selectionStart,t=el.value.slice(0,p).match(/[A-Za-z_][\w.]*/);if(t){let name=t[0].split('.').pop(),w=words.find(w=>w.name===name||w.name.replace('()','')===name);if(w)showDetail(w)}});
+$('code').addEventListener('keydown',e=>{if(e.key==='Escape')$('suggest').classList.remove('show');if(e.key==='Tab'){e.preventDefault();let el=e.target,p=el.selectionStart;el.value=el.value.slice(0,p)+'    '+el.value.slice(el.selectionEnd);el.setSelectionRange(p+4,p+4)}});
+$('addWord').onclick=()=>{let w={name:$('newName').value.trim(),fr:$('newFrench').value.trim(),cat:$('newCat').value,where:$('newWhere').value.trim()||'Selon le contexte.',def:$('newDef').value.trim(),example:$('newExample').value.trim()};if(!w.name||!w.fr||!w.def){$('addStatus').textContent='Remplis au minimum le nom officiel, la traduction et la définition.';return}if(words.some(x=>x.name.toLowerCase()===w.name.toLowerCase())){$('addStatus').textContent='Ce terme existe déjà.';return}custom.push(w);words.push(w);localStorage.setItem('luauFrCustom',JSON.stringify(custom));$('addStatus').textContent='Terme ajouté et enregistré sur cet appareil.';['newName','newFrench','newWhere','newDef','newExample'].forEach(id=>$(id).value='');renderDictionary('dictionary');renderDictionary('dictionary2')};
+$('export').onclick=()=>{let blob=new Blob([JSON.stringify(custom,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mon-dictionnaire-luau.json';a.click();URL.revokeObjectURL(a.href)};
+$('importFile').onchange=async e=>{try{let data=JSON.parse(await e.target.files[0].text());if(!Array.isArray(data))throw Error();data.forEach(w=>{if(w.name&&w.fr&&!words.some(x=>x.name===w.name)){custom.push(w);words.push(w)}});localStorage.setItem('luauFrCustom',JSON.stringify(custom));$('addStatus').textContent='Importation terminée.';renderDictionary('dictionary');renderDictionary('dictionary2')}catch(err){$('addStatus').textContent='Fichier JSON invalide.'}e.target.value=''};
+renderDictionary('dictionary');renderDictionary('dictionary2');$('count').textContent=$('code').value.length+' caractères';
+</script>
+</body></html>
